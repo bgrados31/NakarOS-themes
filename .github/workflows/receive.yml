@@ -1,0 +1,81 @@
+# Someone shares a piece with the form: it is checked and, if it is sound, a pull request is opened for a person to approve.
+# What arrives is from strangers. The part that opens it has no permission to change anything, and nothing in it is ever run;
+# the part that can write only takes what the first one left checked.
+name: Receive
+on:
+  issues:
+    types: [opened, edited, labeled]
+permissions: {}
+concurrency:
+  group: receive-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    # A piece with code only gets through when someone of the project puts the label, and only for the file there is at that moment
+    if: >-
+      github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'piece') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'code-reviewed')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: "pip install --require-hashes --only-binary :all: -r tools/requirements.txt"
+      - run: python -I tools/gallery.py receive "$RUNNER_TEMP/got" --by "$BY" ${REVIEWED:+--reviewed}
+        env:
+          BODY: ${{ github.event.issue.body }}
+          BY: ${{ github.event.issue.user.login }}
+          REVIEWED: ${{ github.event.action == 'labeled' && 'yes' || '' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: got
+          path: ${{ runner.temp }}/got
+          retention-days: 3
+  answer:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: "pip install --require-hashes --only-binary :all: -r tools/requirements.txt"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: got
+          path: ${{ runner.temp }}/got
+      - name: Open the request and answer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          GOT: ${{ runner.temp }}/got
+        run: |
+          python -I tools/gallery.py place "$GOT" --issue "$ISSUE"
+          if [ -f "$GOT/branch.txt" ]; then
+            branch=$(<"$GOT/branch.txt")
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -q -B "$branch"
+            git add pieces
+            git commit -q -F "$GOT/title.txt"
+            git push -q --force origin "HEAD:refs/heads/$branch"
+            sed -i "s#/BRANCH/#/$(git rev-parse HEAD)/#" "$GOT/request.md"
+            if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+              gh pr edit "$branch" --title "$(<"$GOT/title.txt")" --body-file "$GOT/request.md"
+            else
+              gh pr create --head "$branch" --base main --title "$(<"$GOT/title.txt")" --body-file "$GOT/request.md"
+            fi
+          fi
+          gh issue comment "$ISSUE" --body-file "$GOT/answer.md"

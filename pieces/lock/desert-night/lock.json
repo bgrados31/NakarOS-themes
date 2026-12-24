@@ -1,0 +1,14 @@
+{
+  "about": "The clock in the sky and the sand underneath",
+  "api": 1,
+  "author": "NakarOS",
+  "card": "card",
+  "clock": {
+    "place": "top",
+    "size": 1.4
+  },
+  "day": "day.jpg",
+  "name": "Desert night",
+  "night": "night.jpg",
+  "veil": 0.12
+}

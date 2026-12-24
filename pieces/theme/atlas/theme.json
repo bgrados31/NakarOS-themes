@@ -1,0 +1,183 @@
+{
+  "about": "A trail map: thin lines and forest green",
+  "api": 2,
+  "apps": {
+    "colors": {
+      "accentText": "#2f7b4e",
+      "danger": "#c02a2a",
+      "gleamA": "#c4e4cd",
+      "gleamB": "#d7d7f9",
+      "gleamC": "#ebd8b9",
+      "gold": "#a96708",
+      "teal": "#0c7f7a",
+      "violet": "#6b4fc4"
+    },
+    "fontTitle": "Nakar"
+  },
+  "author": "NakarOS",
+  "colors": {
+    "accent": "#3f8a5c",
+    "line": "#ffffff",
+    "muted": "#516356",
+    "onAccent": "#051309",
+    "raised": "#ffffff",
+    "surface": "#f0f6f2",
+    "text": "#16261b"
+  },
+  "dark": {
+    "apps": {
+      "colors": {
+        "accentText": "#76c190",
+        "danger": "#ff7a75",
+        "gleamA": "#131b15",
+        "gleamB": "#18171f",
+        "gleamC": "#1c1810",
+        "gold": "#f0c274",
+        "teal": "#6fd9cd",
+        "violet": "#bcabff"
+      }
+    },
+    "colors": {
+      "accent": "#6db887",
+      "line": "#383f3a",
+      "muted": "#9ea7a1",
+      "onAccent": "#051309",
+      "raised": "#1a1d1b",
+      "surface": "#000000",
+      "text": "#f1f4f2"
+    },
+    "wallpaper": "own/background-1.jpg"
+  },
+  "font": "Figtree",
+  "fonts": [
+    "fonts/Figtree-Regular.ttf",
+    "fonts/Figtree-Medium.ttf",
+    "fonts/Figtree-SemiBold.ttf",
+    "fonts/Figtree-Bold.ttf",
+    "fonts/Nakar.ttf"
+  ],
+  "layout": {
+    "bar": {
+      "edge": "top",
+      "reach": 800,
+      "size": 50
+    },
+    "dock": {
+      "edge": "bottom",
+      "reach": 420,
+      "size": 78
+    }
+  },
+  "mascot": {
+    "color": "mint",
+    "look": "pixel"
+  },
+  "name": "Atlas",
+  "panels": [
+    "letter",
+    "nook"
+  ],
+  "parts": {
+    "from": "tide",
+    "list": [
+      "Changer.qml",
+      "Crystal.qml",
+      "Droplet.qml",
+      "Finder.qml",
+      "Found.qml",
+      "Icon.qml",
+      "Islands.qml",
+      "MenuApp.qml",
+      "Overview.qml",
+      "Shore.qml",
+      "Start.qml",
+      "crystal.frag.qsb",
+      "crystal.vert.qsb",
+      "fonts",
+      "schemes",
+      "shaders",
+      "symbol.svg",
+      "wallpapers"
+    ]
+  },
+  "radius": 22,
+  "supports": [
+    "bar.visible",
+    "bar.edge",
+    "bar.size",
+    "bar.autoHide",
+    "bar.zones",
+    "dock.visible",
+    "dock.edge",
+    "dock.size",
+    "dock.autoHide",
+    "dock.showRunning",
+    "dock.magnify",
+    "desktop.clickAction",
+    "desktop.showIcons",
+    "desktop.wheelSwitchDesktop",
+    "appearance.fontScale",
+    "appearance.transparency",
+    "appearance.animations",
+    "appearance.level",
+    "appearance.rotate",
+    "notifications"
+  ],
+  "views": {
+    "bar": "Islands.qml",
+    "dock": "Shore.qml",
+    "launcher": "Finder.qml",
+    "overview": "Overview.qml",
+    "switcher": "Changer.qml"
+  },
+  "wallpaper": "own/background-2.jpg",
+  "wallpapers": [
+    {
+      "day": "own/background-2.jpg",
+      "id": "own",
+      "name": "Atlas",
+      "night": "own/background-1.jpg"
+    },
+    {
+      "day": "wallpapers/lagoon.jpg",
+      "id": "seashell",
+      "name": "Seashell",
+      "night": "wallpapers/abyss.jpg"
+    },
+    {
+      "day": "wallpapers/pearl.jpg",
+      "id": "pearl",
+      "name": "Pearl"
+    },
+    {
+      "day": "wallpapers/sunset.jpg",
+      "id": "sunset",
+      "name": "Sunset"
+    },
+    {
+      "day": "wallpapers/spring-tide.mp4",
+      "id": "alive",
+      "name": "Living tide",
+      "night": "wallpapers/abyss.jpg"
+    },
+    {
+      "day": "wallpapers/silk.jpg",
+      "id": "silk",
+      "name": "Silk",
+      "night": "wallpapers/aurora.jpg"
+    },
+    {
+      "day": "wallpapers/name-day.jpg",
+      "id": "name",
+      "name": "With the name",
+      "night": "wallpapers/name-night.jpg"
+    }
+  ],
+  "windows": {
+    "border": {
+      "color": "accent",
+      "width": 1.5
+    },
+    "radius": 8
+  }
+}

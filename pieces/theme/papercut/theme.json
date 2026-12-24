@@ -1,0 +1,179 @@
+{
+  "about": "Layers of colored paper with soft corners",
+  "api": 2,
+  "apps": {
+    "colors": {
+      "accentText": "#b34870",
+      "danger": "#c02a2a",
+      "gleamA": "#ffcad9",
+      "gleamB": "#cce4b8",
+      "gleamC": "#d6d6ff",
+      "gold": "#a96708",
+      "teal": "#0c7f7a",
+      "violet": "#6b4fc4"
+    },
+    "fontTitle": "Nakar"
+  },
+  "author": "NakarOS",
+  "colors": {
+    "accent": "#c4577f",
+    "line": "#ffffff",
+    "muted": "#6d575d",
+    "onAccent": "#1a0a0f",
+    "raised": "#ffffff",
+    "surface": "#fdf1f4",
+    "text": "#2e1c21"
+  },
+  "dark": {
+    "apps": {
+      "colors": {
+        "accentText": "#f684ab",
+        "danger": "#ff7a75",
+        "gleamA": "#1f1518",
+        "gleamB": "#161a12",
+        "gleamC": "#17171f",
+        "gold": "#f0c274",
+        "teal": "#6fd9cd",
+        "violet": "#bcabff"
+      }
+    },
+    "colors": {
+      "accent": "#c4577f",
+      "line": "#46393d",
+      "muted": "#b0a0a4",
+      "onAccent": "#1a0a0f",
+      "raised": "#1f1a1c",
+      "surface": "#000000",
+      "text": "#f7f2f3"
+    },
+    "wallpaper": "own/background-1.jpg"
+  },
+  "font": "Figtree",
+  "fonts": [
+    "fonts/Figtree-Regular.ttf",
+    "fonts/Figtree-Medium.ttf",
+    "fonts/Figtree-SemiBold.ttf",
+    "fonts/Figtree-Bold.ttf",
+    "fonts/Nakar.ttf"
+  ],
+  "layout": {
+    "bar": {
+      "edge": "top",
+      "reach": 800,
+      "size": 50
+    },
+    "dock": {
+      "edge": "bottom",
+      "reach": 420,
+      "size": 78
+    }
+  },
+  "mascot": {
+    "color": "coral"
+  },
+  "name": "Papercut",
+  "panels": [
+    "letter",
+    "nook"
+  ],
+  "parts": {
+    "from": "tide",
+    "list": [
+      "Changer.qml",
+      "Crystal.qml",
+      "Droplet.qml",
+      "Finder.qml",
+      "Found.qml",
+      "Icon.qml",
+      "Islands.qml",
+      "MenuApp.qml",
+      "Overview.qml",
+      "Shore.qml",
+      "Start.qml",
+      "crystal.frag.qsb",
+      "crystal.vert.qsb",
+      "fonts",
+      "schemes",
+      "shaders",
+      "symbol.svg",
+      "wallpapers"
+    ]
+  },
+  "radius": 22,
+  "supports": [
+    "bar.visible",
+    "bar.edge",
+    "bar.size",
+    "bar.autoHide",
+    "bar.zones",
+    "dock.visible",
+    "dock.edge",
+    "dock.size",
+    "dock.autoHide",
+    "dock.showRunning",
+    "dock.magnify",
+    "desktop.clickAction",
+    "desktop.showIcons",
+    "desktop.wheelSwitchDesktop",
+    "appearance.fontScale",
+    "appearance.transparency",
+    "appearance.animations",
+    "appearance.level",
+    "appearance.rotate",
+    "notifications"
+  ],
+  "views": {
+    "bar": "Islands.qml",
+    "dock": "Shore.qml",
+    "launcher": "Finder.qml",
+    "overview": "Overview.qml",
+    "switcher": "Changer.qml"
+  },
+  "wallpaper": "own/background-2.jpg",
+  "wallpapers": [
+    {
+      "day": "own/background-2.jpg",
+      "id": "own",
+      "name": "Papercut",
+      "night": "own/background-1.jpg"
+    },
+    {
+      "day": "wallpapers/lagoon.jpg",
+      "id": "seashell",
+      "name": "Seashell",
+      "night": "wallpapers/abyss.jpg"
+    },
+    {
+      "day": "wallpapers/pearl.jpg",
+      "id": "pearl",
+      "name": "Pearl"
+    },
+    {
+      "day": "wallpapers/sunset.jpg",
+      "id": "sunset",
+      "name": "Sunset"
+    },
+    {
+      "day": "wallpapers/spring-tide.mp4",
+      "id": "alive",
+      "name": "Living tide",
+      "night": "wallpapers/abyss.jpg"
+    },
+    {
+      "day": "wallpapers/silk.jpg",
+      "id": "silk",
+      "name": "Silk",
+      "night": "wallpapers/aurora.jpg"
+    },
+    {
+      "day": "wallpapers/name-day.jpg",
+      "id": "name",
+      "name": "With the name",
+      "night": "wallpapers/name-night.jpg"
+    }
+  ],
+  "windows": {
+    "radius": 26,
+    "shadow": 1.4
+  }
+}

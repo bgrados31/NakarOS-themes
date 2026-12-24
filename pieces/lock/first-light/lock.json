@@ -1,0 +1,15 @@
+{
+  "about": "The hours as big as the mountains",
+  "api": 1,
+  "author": "NakarOS",
+  "card": "bare",
+  "clock": {
+    "place": "left",
+    "size": 1.8,
+    "stack": true
+  },
+  "day": "day.jpg",
+  "name": "First light",
+  "night": "night.jpg",
+  "veil": 0.2
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with NakarOS
+    url: https://github.com/bgrados31/NakarOS/issues
+    about: Anything that is not about a piece in this gallery

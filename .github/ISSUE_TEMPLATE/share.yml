@@ -1,0 +1,26 @@
+name: Share a theme, a wallpaper, or a lock screen
+description: With the file that the Themes app leaves ready
+title: "My piece"
+labels: [piece]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In NakarOS, open **Themes**, choose the one you made, and press **Share in the gallery**: it leaves a `.zip` file ready.
+        Drag it here. It is checked on its own in a minute, and someone looks at it before it is published.
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: Drag the .zip file into this box
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: About the art
+      options:
+        - label: The images and fonts are mine or free to share. There is no art from games, films, brands, or people who did not agree
+          required: true
+        - label: Anyone can get it, use it, change it, and share it for free
+          required: true

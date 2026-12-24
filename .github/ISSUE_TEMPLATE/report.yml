@@ -1,0 +1,19 @@
+name: Report a piece
+description: It uses art that is not theirs, it does not work, or it should not be here
+title: "Report: "
+labels: [report]
+body:
+  - type: input
+    id: piece
+    attributes:
+      label: Which one
+      placeholder: Its name in the Themes app
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is wrong
+      description: If the art is yours, say where it can be seen
+    validations:
+      required: true
